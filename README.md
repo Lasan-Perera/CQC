@@ -53,6 +53,13 @@ conda or pyenv python sits earlier on your `PATH`, ament's
 `package_xml_2_cmake` step fails with `No module named 'catkin_pkg'`; the
 wrapper avoids that.
 
+**If you use conda, run `conda deactivate` first, in every terminal.** An
+activated conda environment puts its own python ahead of the system one, and
+`rclpy` is only importable from the system python that ROS 2 was built
+against. The symptom is `ModuleNotFoundError: No module named 'rclpy'` from
+the run drivers. Check with `python3 -c "import rclpy"` before starting a
+batch.
+
 ## Layout
 
 ```
