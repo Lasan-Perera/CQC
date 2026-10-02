@@ -1,0 +1,17 @@
+# Python dependencies for the experiment harness, at the versions the
+# published results in experiments/results_table4.csv and
+# results_table5.csv were produced with.
+#
+# Install with:  pip install -r requirements.txt
+#
+# ROS 2 and Gazebo are NOT installed by pip -- see README.md.
+
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.11.2
+
+# Cross-check / time-optimal-floor tools (not among the ten methods;
+# used only by crosscheck_toppra.py, crosscheck_ruckig.py, toppra_floor.py
+# and phase6a_toppra_check.py)
+toppra==0.6.10
+ruckig==0.19.4
