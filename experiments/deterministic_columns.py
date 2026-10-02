@@ -128,7 +128,11 @@ def experiment2_table(via_point_json_path=None):
 
     # LSPB blends
     phases, T_lb, dev = lb.METHOD.plan(W, V_MAX, A_MAX)
-    ts_lb, pos_lb, vel_lb, dev2 = lb.METHOD.full_profile(W, T_lb, 0.01, V_MAX, A_MAX)
+    # full_profile returns (ts, pos, vel, acc, deviations); this call was
+    # left unpacking four values when acc was added to the return, which
+    # made experiment2_table() raise before it could reach this row.
+    ts_lb, pos_lb, vel_lb, acc_lb, dev2 = lb.METHOD.full_profile(
+        W, T_lb, 0.01, V_MAX, A_MAX)
     floor_lb = tf.topp_floor(pos_lb, V_MAX, A_MAX)
     rows.append(dict(method='lspbblend', display=DISPLAY_NAME['lspbblend'], T=T_lb,
                       pct_opt=100.0 * floor_lb / T_lb, stops=2, jmax=None, isj=None,

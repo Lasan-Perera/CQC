@@ -90,10 +90,19 @@ All commands are run from `experiments/`, with the workspace built and
 ### Deterministic columns — no Gazebo needed
 
 `T`, `% opt.`, `j_max` and `∫j²dt` for all 18 method × experiment
-combinations are computed from the generators alone:
+combinations are computed from the generators alone. `deterministic_columns`
+is a module, not a script — it exposes one function per experiment, each
+returning a list of row dicts:
 
 ```bash
-python3 deterministic_columns.py
+python3 -c "
+import deterministic_columns as dc
+for name, fn in [('Experiment 1', dc.experiment1_table),
+                 ('Experiment 2', dc.experiment2_table)]:
+    print(f'=== {name} ===')
+    for r in fn():
+        print(r)
+"
 ```
 
 ### Verification suite
