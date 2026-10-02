@@ -1,15 +1,3 @@
-"""tau_dyn: max across the six joints of the per-joint RMS
-gravity-compensated torque residual over all valid logged samples in a run.
-
-    residual_j(t) = measured_effort_j(t) - gravity_torque_full(q(t), ...)_j
-    tau_dyn = max_j ( sqrt( mean_t( residual_j(t)^2 ) ) )
-
-"Valid" samples exclude any where the gripper's own effort is logged as NaN
-(the arm joints only; the gripper's own 7th effort entry is never part of
-this calculation) and, if given, samples outside [t_start, t_end] -- e.g. to
-exclude the unlogged pre-positioning move, which run_and_log_*.py already
-keeps out of the log entirely, but kept here as a defensive option.
-"""
 import numpy as np
 import gravity_model_full as gmf
 

@@ -1,17 +1,3 @@
-"""
-Analytical position/velocity/acceleration profile for LSPB, mirroring
-the piecewise law already implemented and verified in
-trajectory.py (lspb_position). Velocity/acceleration are
-re-derived from that same position law (not a separate implementation)
-so the two stay consistent by construction; verified below against a
-finite-difference of the actual position function.
-
-Acceleration is piecewise CONSTANT (this is the whole basis of the
-LSPB/quintic comparison in the paper) -- jerk is therefore impulsive at
-the four transition instants (0, tb, tf-tb, tf), not a continuous
-signal. Report the acceleration discontinuity itself, not a numeric
-jerk value.
-"""
 import numpy as np
 
 

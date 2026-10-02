@@ -1,11 +1,3 @@
-"""Phase 6a acceptance checks: general multi-joint TOPP-RA floor
-(toppra_floor.py), needed for the "% opt." column in Tables 4 and 5.
-
-Run from experiments/ with toppra_floor.py, lspb_full_profile.py,
-shape_trajectories.py, bspline_trajectory.py, lspb.json and
-data/verification/via_point.json present. Requires: pip install toppra
---break-system-packages
-"""
 import json, os, sys
 import numpy as np
 import toppra_floor as tf

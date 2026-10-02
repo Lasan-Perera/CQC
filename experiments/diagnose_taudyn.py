@@ -1,12 +1,3 @@
-"""Diagnostic: print measured effort vs predicted gravity torque at the FIRST
-few logged samples of a run, where the arm should still be essentially at
-rest (right after the pre-positioning move settles, before the measured
-trajectory has built up any real speed). If tau_dyn's large, uniform values
-across methods are a real bug rather than genuine dynamics, it should show
-up clearly here as a mismatch even at near-zero velocity.
-
-Usage: python3 diagnose_taudyn.py lspb   (or any Experiment 1 method)
-"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

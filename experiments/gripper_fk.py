@@ -1,9 +1,3 @@
-"""Forward kinematics for the gripper's own internal chain (relative to its
-own base_link), and the lumped total mass/COM as a function of the master
-knuckle angle -- needed because the finger sub-links move as the gripper
-opens/closes, so the gripper's own COM (relative to its base_link) is not
-fixed.
-"""
 import numpy as np
 import gripper_links as gp
 

@@ -1,10 +1,3 @@
-"""Phase 4 acceptance checks: stitched trajectories for all 8 point-to-point
-methods (P7, CHAT_BRIEFING.md sec. 13 phase 4).
-
-Run from experiments/ with stitched_trajectory.py, shape_trajectories.py,
-double_s_trajectory.py, lspb_full_profile.py and
-data/verification/via_point.json present.
-"""
 import json, os, sys
 import numpy as np
 import stitched_trajectory as stt

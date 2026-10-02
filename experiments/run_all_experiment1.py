@@ -1,13 +1,3 @@
-"""Experiment 1 run driver: all 8 point-to-point methods, one Gazebo session
-(decision confirmed: Exp 1 needs no restart between runs, no box involved).
-
-Usage: python3 run_all_experiment1.py [n_repeats]   (default 30)
-
-For each of the 8 methods, repeats the method n times: move to the segment
-start (unlogged), run the measured segment, log /joint_states (position +
-effort), compute tracking RMSE and tau_dyn, append one row to
-results_table4.csv. No gripper action needed -- Experiment 1 never grasps.
-"""
 import sys, os, csv, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

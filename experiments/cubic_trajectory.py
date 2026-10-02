@@ -1,17 +1,3 @@
-"""
-Cubic polynomial joint-space trajectory (rest-to-rest velocity), per
-AROB paper section 4.3.
-
-s(tau) = 3*tau^2 - 2*tau^3,  tau = t/T in [0,1]
-
-Only 4 boundary conditions (position + velocity at each end) -- with
-zero endpoint velocity, acceleration is UNCONSTRAINED and peaks exactly
-at the boundaries (tau=0, tau=1). This is the defining property that
-motivates quintic: the controller is handed a step in commanded
-acceleration as the segment begins and another as it ends.
-
-Closed-form peaks: |s'|max = 3/2 at tau=1/2, |s''|max = 6 at tau in {0,1}.
-"""
 import numpy as np
 
 S1_MAX = 3.0 / 2.0

@@ -1,22 +1,3 @@
-"""
-Quintic polynomial joint-space trajectory (rest-to-rest), per AROB paper
-section 4.4/4.6.
-
-s(tau) = 10*tau^3 - 15*tau^4 + 6*tau^5,  tau = t/T in [0,1]
-q(t)  = q0 + dq * s(tau)
-qd(t) =      dq * s'(tau) / T
-qdd(t)=      dq * s''(tau) / T^2
-qddd(t)=     dq * s'''(tau) / T^3
-
-Closed-form peaks (paper Eq. 5): |s'|max=15/8, |s''|max=10/sqrt(3),
-|s'''|max=60, all attained inside (0,1), not at the endpoints.
-
-Multi-joint synchronisation: same "pacing joint" rule as LSPB (section
-4.2) -- the joint with the largest |Delta q| sets T via Eq. 6; every
-other joint is sampled on that same T, so all six start/stop together
-and the joint-space path is a straight line (same requirement stated
-for LSPB, carried over here for a fair comparison).
-"""
 import numpy as np
 
 S1_MAX = 15.0 / 8.0          # |s'|max

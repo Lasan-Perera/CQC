@@ -1,21 +1,3 @@
-"""General TOPP-RA time-optimal floor, for the ACTUAL 6-joint geometric path
-of any method, in either experiment. Extends crosscheck_toppra.py's
-already-verified single-joint result (TOPP-RA reproduces LSPB to 1.36e-6 s)
-to the real multi-joint case this study needs.
-
-The path must be parameterised by ARC LENGTH (cumulative Euclidean distance
-along the joint-space samples), not by sample index. A first attempt used
-uniform index spacing and was off by 5.25e-3 s from the known-correct LSPB
-value, worsening rather than converging as TOPP-RA's own grid was refined --
-the fault was in the SplineInterpolator's fit to unevenly-spaced-in-distance
-points labelled as if evenly spaced, not in TOPP-RA's own resolution. With
-arc-length parameterisation the same case matches to 1.37e-06 s, and the
-result is now essentially stable under refinement.
-
-Constraints: velocity and acceleration only (matching crosscheck_toppra.py's
-own scope) -- no jerk constraint, so jerk-limited methods (double-S,
-modsine) are expected to come in under 100% by design, not by error.
-"""
 import numpy as np
 import toppra as ta
 import toppra.algorithm as algo

@@ -1,18 +1,3 @@
-"""Gravity torque model for the arm's own 7 links (base_link excluded --
-fixed to world, contributes nothing). Gripper and payload not yet included.
-
-    tau_i = -sum_{k=i}^{N} m_k * g . (z_pivot_i x (p_com_k - o_pivot_i))
-
-where o_pivot_i, z_pivot_i are joint i's OWN pivot point and axis, in world
-frame (raw_fk.joint_pivots_and_link_frames -- NOT the same as the previous
-link's own frame origin whenever that joint has a nonzero translation
-offset, which joints 2/3/4 do; conflating the two was a real bug, caught by
-cross-checking against finite-difference potential energy, not by the
-"joint 1 must be exactly zero" check alone -- that check is blind to height
-errors specifically, since joint 1's axis is vertical. See PROTOCOL.md.
-
-g = (0, 0, -9.81) m/s^2.
-"""
 import numpy as np
 import gp7_links as gl
 import raw_fk as rf

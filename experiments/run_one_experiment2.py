@@ -1,11 +1,3 @@
-"""Experiment 2 run driver: ONE method, ONE repeat per invocation (decision
-confirmed: Exp 2 needs a fresh Gazebo restart before every run, since the box
-ends up dropped at the platform). An outer shell loop restarts Gazebo and
-calls this script once per (method, repeat) pair -- see run_experiment2.sh.
-
-Usage: python3 run_one_experiment2.py [lspb|cubic|quintic|septic|cycloidal|
-                                        modsine|modtrap|doubles|bspline|lspbblend]
-"""
 import sys, os, csv, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

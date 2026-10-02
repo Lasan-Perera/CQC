@@ -1,16 +1,3 @@
-"""Cross-check: does TOPP-RA reproduce LSPB on a rest-to-rest segment?
-
-PROTOCOL.md section 7 states that TOPP-RA under velocity and acceleration
-limits alone should reproduce the trapezoidal profile, and that TOPP-RA
-supplies the time-optimal floor every method's duration is reported against.
-The first is an assertion about two constructions of the same time-optimal
-problem; it is tested here rather than cited.
-
-TOPP-RA parameterises a geometric PATH. For a single joint moving q0 -> qf the
-path is the straight line itself, so the comparison is against the LSPB timing
-of eq. (2), which is the time-optimal solution under a velocity and an
-acceleration bound.
-"""
 from __future__ import annotations
 import math
 import numpy as np

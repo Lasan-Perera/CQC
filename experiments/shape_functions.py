@@ -1,20 +1,3 @@
-"""Normalised shape functions s(tau) for the single-segment methods.
-
-Every method is expressed as q(t) = q0 + dq*s(tau), tau = t/T in [0,1], with
-s(0)=0, s(1)=1. The peaks |s'|max, |s''|max, |s'''|max are what the timing rule
-of PROTOCOL.md section 3 needs, and they are properties of the shape alone.
-
-Derivatives are ANALYTIC everywhere: polynomials are differentiated
-symbolically, trigonometric and cam profiles piecewise in closed form. Nothing
-here uses finite differences -- triple-differencing a sampled s(tau) returns
-garbage (it gave |s'''| = 3.0e6 for the cubic, whose true value is 12).
-
-The cam profiles (modified sine, modified trapezoid) are defined by their
-ACCELERATION shape and integrated twice, then normalised so s(1)=1. Their
-published coefficients are checked against, not copied from, the literature:
-verify() asserts the boundary conditions that make a profile admissible
-(s(0)=0, s(1)=1, s'(0)=s'(1)=0) rather than trusting a table.
-"""
 from __future__ import annotations
 import numpy as np
 

@@ -1,27 +1,3 @@
-"""Analytic single-segment generators for the fixed-shape methods (Group A).
-
-Methods: cubic, quintic, septic, cycloidal, modsine, modtrap.
-(cubic and quintic are included so the machinery can be validated against the
-durations already established; methods 4-7 are the new ones.)
-
-Every method is q(t) = q0 + dq*s(tau), tau = t/T. Here s, s', s'', s''' are
-CALLABLE closed forms, so any t can be evaluated exactly. Nothing is
-interpolated from a grid and nothing is finite-differenced. The cam profiles
-are integrated piecewise in closed form from their acceleration shape.
-
-Timing rule (PROTOCOL.md sec. 3): the shortest T satisfying
-    T >= max( |s'|max*|dq|/v_max , sqrt(|s''|max*|dq|/a_max) ,
-              (|s'''|max*|dq|/j_max)^(1/3) )
-where the jerk term is applied ONLY if the jerk is bounded (not for the cubic).
-Joints are synchronised: the pacing joint (largest |dq|) fixes T, every joint
-uses the same s(tau).
-
-Interface per method (METHODS[name]):
-    .duration_terms(dq, v_max, a_max, j_max) -> (T, T_vel, T_acc, T_jerk, binding)
-    .segment_duration(dq, v_max, a_max, j_max) -> T
-    .full_profile(q0, qf, T, dt=0.01) -> (ts, pos, vel, acc)
-    .commanded_peaks(dq, T) -> (peak_vel, peak_acc, peak_jerk)   [pacing joint]
-"""
 from __future__ import annotations
 import numpy as np
 from numpy.polynomial import Polynomial as P

@@ -1,8 +1,3 @@
-"""Phase 2 acceptance checks: double-S for six joints (CHAT_BRIEFING.md sec. 13).
-
-Run from experiments/ with double_s.py, shape_trajectories.py, lspb.json and
-data/verification/via_point.json present. Exits non-zero on any failure.
-"""
 import json, os, sys
 import numpy as np
 import double_s as ds

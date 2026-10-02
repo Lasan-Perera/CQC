@@ -1,9 +1,3 @@
-"""GP7 baseline LSPB segment generator.
-
-Carried over verbatim from the baseline pick-and-place controller this
-study builds on, so the trajectory comparison is measured against the
-same kinematics the rest of that work used. Pure numpy -- no ROS.
-"""
 import numpy as np
 
 

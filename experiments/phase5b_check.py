@@ -1,13 +1,3 @@
-"""Phase 5b acceptance checks: full gravity torque model (arm + gripper +
-box), extending phase 5a. Confirmed geometry (gp7.urdf.xacro, 2026-09-29),
-not assumed: gripper base_link = tool0 exactly; tcp = tool0 + 0.112 m along
-tool0's own local Z; grasp targets tcp at world z=0.04; box_b's resting COM
-(pick_place.sdf) is world (0.55,-0.25,0.025), same X,Y as the grasp -> box
-offset from tcp = (0,0,-0.015) m, held constant while rigidly carried.
-
-Run from experiments/ with gp7_links.py, raw_fk.py, gravity_model.py,
-gripper_links.py, gripper_fk.py, gravity_model_full.py present.
-"""
 import sys
 import numpy as np
 import gp7_links as gl

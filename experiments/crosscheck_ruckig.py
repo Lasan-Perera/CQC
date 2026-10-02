@@ -1,13 +1,3 @@
-"""Cross-check: does our double-S reproduce Ruckig under the same limits?
-
-PROTOCOL.md section 7 states that on a rest-to-rest segment Ruckig with the same
-v_max, a_max and j_max should reproduce the double-S profile. That is an
-assertion about two independent implementations of the same textbook
-construction, so it is checked here rather than cited.
-
-Agreement validates double_s.py. Disagreement means one of them is wrong, and
-the paper must not claim the equivalence.
-"""
 from __future__ import annotations
 import math
 import numpy as np

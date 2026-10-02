@@ -1,18 +1,3 @@
-"""Forward kinematics built directly from the URDF's own raw joint origins
-and axes (gp7_links.py), independent of the D-H frame convention used
-elsewhere in this project. Needed because each link's <inertial><origin> is
-expressed in this raw frame, not the D-H one, and three joints (2, 4, 6)
-differ between the two conventions by more than just an origin shift.
-
-Returns, per joint, BOTH the pivot point (where that joint's own rotation
-axis actually sits -- parent frame's origin plus parent frame's rotation
-applied to this joint's own translation offset) and the frame after that
-joint's rotation has been applied. These are the SAME point only when a
-joint's own translation offset is zero (true for joints 5 and 6 here, false
-for 2, 3, 4) -- conflating them was a real bug caught by cross-checking
-against finite-difference potential energy in gravity_model.py, see
-PROTOCOL.md changelog.
-"""
 import numpy as np
 import gp7_links as gl
 

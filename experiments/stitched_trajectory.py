@@ -1,18 +1,3 @@
-""""Stitched" multi-segment trajectory for the eight point-to-point methods
-(1-8), run back to back across a waypoint list with a full stop (v=0) at every
-interior waypoint. This is the P1-8 baseline the two non-stopping methods (9,
-10) are compared against in Experiment 2.
-
-One dispatch table, not eight special cases: the six Group A methods (cubic,
-quintic, septic, cycloidal, modsine, modtrap) go through
-shape_trajectories.METHODS, already verified in phase 1 -- this is the SAME
-cubic/quintic math as phase 1, not a second implementation of it. LSPB goes
-through lspb_full_profile.py (its own construction, no jerk term). Double-S
-goes through double_s_trajectory.py (phase 2).
-
-dt = 0.01 s everywhere (P1: the earlier four-method study used 0.02 in
-Experiment 2, inconsistent with Experiment 1's 0.01; fixed here).
-"""
 import numpy as np
 import lspb_full_profile as lfp
 import shape_trajectories as st

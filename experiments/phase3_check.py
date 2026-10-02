@@ -1,14 +1,3 @@
-"""Phase 3 acceptance checks: blended LSPB, method 10 (CHAT_BRIEFING.md sec. 13).
-
-Decision 4 reverted 2026-09-28 to the classical corner-cutting construction:
-the pseudo-via-point version passed exactly through the waypoints for one
-joint but was over-constrained for six (final position missed qf by 0.25 rad).
-This method now reports a genuine, nonzero waypoint deviation instead, which
-is data for the C5-C7 contrasts, not a defect to eliminate.
-
-Run from experiments/ with lspb_blend_trajectory.py, shape_trajectories.py,
-lspb.json and data/verification/via_point.json present.
-"""
 import json, os, sys
 import numpy as np
 import lspb_full_profile as lfp

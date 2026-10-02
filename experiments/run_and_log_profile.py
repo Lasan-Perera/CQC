@@ -1,13 +1,3 @@
-"""
-Send ONE commanded profile (LSPB / cubic / quintic) to the real arm
-controller with position+velocity+acceleration at every point, log
-/joint_states throughout, compute tracking RMSE (mm, at tcp) and real
-execution time. Appends one row to results_experiment1.csv per run.
-
-Usage: python3 run_and_log_profile.py lspb
-       python3 run_and_log_profile.py cubic
-       python3 run_and_log_profile.py quintic
-"""
 import sys, os, csv, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json

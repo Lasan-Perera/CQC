@@ -1,14 +1,3 @@
-"""Robotiq 2F-85 gripper link data, parsed directly from
-robotiq_2f_85_macro_urdf.xacro (uploaded 2026-09-29). 9 links: base_link plus
-4 mirror pairs (left/right knuckle, finger, inner_knuckle, finger_tip).
-
-Only robotiq_85_left_knuckle_joint is independently actuated; every other
-moving joint is a <mimic> of it (see MIMICS below) -- this is what
-run_and_log_via_point.py already commands as GRIPPER_CLOSE/GRIPPER_OPEN.
-Left/right pairs are mirror images (x and, where present, the ixz/iyz cross
-term flip sign; mass/iyy/izz are identical) -- used below as a build-time
-sanity check, not assumed a priori.
-"""
 import numpy as np
 
 # name, mass (kg), com in own link frame (m), joint origin rel. parent (m), axis (unit vector), parent

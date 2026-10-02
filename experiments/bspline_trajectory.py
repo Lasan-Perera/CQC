@@ -1,15 +1,3 @@
-"""
-Clamped cubic spline through a list of waypoints, per AROB paper
-section 4.5 ("clamped cubic B-spline"). Implemented in the standard
-form: velocity fixed at zero at the first and last waypoint, interior
-waypoints free (solved from continuity of acceleration at each knot),
-position/velocity/acceleration continuous across every knot.
-
-On exactly 2 waypoints there are no interior knots -- v=[0,0] directly,
-and this reduces EXACTLY to cubic_trajectory's shape (verified below;
-this is a correctness check on the implementation, not a result, per
-the paper text).
-"""
 import numpy as np
 
 

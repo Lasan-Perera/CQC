@@ -1,11 +1,3 @@
-"""Phase 5a acceptance checks: arm-only gravity torque model (no gripper, no
-payload yet -- that data was not available when this was written; see
-PROTOCOL.md).
-
-Run from experiments/ with gp7_links.py, raw_fk.py, gravity_model.py
-present. Cross-checks against the project's own already-Gazebo-verified D-H
-forward kinematics, so no separate kinematics.py import is needed here.
-"""
 import sys
 import numpy as np
 import gp7_links as gl

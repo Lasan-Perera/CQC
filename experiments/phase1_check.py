@@ -1,8 +1,3 @@
-"""Phase 1 acceptance checks (CHAT_BRIEFING.md sec. 13, phase 1).
-
-Run from experiments/ with shape_functions.py, lspb.json and
-data/verification/via_point.json present. Exits non-zero on any failure.
-"""
 import json, os, sys
 import numpy as np
 import shape_trajectories as st

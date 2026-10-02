@@ -1,13 +1,3 @@
-"""
-Experiment 1 -- LSPB vs cubic vs quintic on a single must-stop segment
-(approach -> grasp), same v_max/a_max, each at its shortest admissible
-T (AROB paper section 5.1/5.3, Fig. 3(a)).
-
-Reads AROB/lspb.json (real, FK-verified waypoints). Outputs:
-  - a 3-panel comparison plot (position, velocity, acceleration)
-    matching Fig. 3(a) of the draft, for the pacing joint
-  - a summary table (time, peak v, peak a, peak jerk where meaningful)
-"""
 import json
 import numpy as np
 import matplotlib

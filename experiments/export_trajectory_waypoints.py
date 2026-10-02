@@ -1,8 +1,3 @@
-"""
-AROB paper -- exports the real joint-space q0/qf for Experiment 1 and the
-real 4-point via-point list for Experiment 2, computed from the actual
-verified waypoints/IK in kinematics.py -- not retyped from memory.
-"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

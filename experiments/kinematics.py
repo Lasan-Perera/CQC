@@ -1,9 +1,3 @@
-"""GP7 DH parameters, forward kinematics and the analytic IK.
-
-Carried over verbatim from the baseline pick-and-place controller this
-study builds on, so the trajectory comparison is measured against the
-same kinematics the rest of that work used. Pure numpy -- no ROS.
-"""
 import numpy as np
 
 # DH parameters for the GP7 robot arm by yasakawa

@@ -1,16 +1,3 @@
-"""
-Experiment 2 runner: grasp Box B, run the measured multi-waypoint
-stretch (grasp -> lift -> mid-transit -> place-approach) using EITHER
-the continuous B-spline or a stitched LSPB/cubic/quintic path, log
-/joint_states (position + effort) throughout, compute tracking RMSE
-(mm, tcp) and real execution time. Appends one row to
-results_experiment2.csv per run.
-
-Usage: python3 run_and_log_via_point.py bspline
-       python3 run_and_log_via_point.py lspb
-       python3 run_and_log_via_point.py cubic
-       python3 run_and_log_via_point.py quintic
-"""
 import sys, os, csv, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

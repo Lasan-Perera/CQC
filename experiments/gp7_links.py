@@ -1,18 +1,3 @@
-"""Per-link mass/COM and raw joint geometry, parsed directly from
-gp7_macro.xacro (uploaded 2026-09-29). Mass/COM/inertia values are unchanged
-from that file -- not re-derived here.
-
-base_link is fixed to world (world-base_link is a FIXED joint), so its mass
-contributes zero gravity torque to any joint and is excluded from the torque
-sum below, but is kept here for the mass total cross-check.
-
-Joint axes are the RAW URDF axis vectors from <axis xyz="...">, not the
-D-H-frame axes used elsewhere in this project (three of those carry a sign
-flip relative to the physical joint, exactly why theta2/4/6 needed
-conversion in kinematics.py). Each link's <inertial><origin> is expressed in
-that link's own URDF frame, so placing it correctly requires chaining these
-raw axes, not the D-H ones.
-"""
 import numpy as np
 
 # name, mass (kg), com in own link frame (m), joint origin rel. parent (m), raw joint axis (unit vector)

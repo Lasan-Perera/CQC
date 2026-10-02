@@ -1,26 +1,3 @@
-"""Full gravity torque model: arm (7 links, phase 5a) + gripper (always
-present, lumped as one point mass whose position depends on the knuckle
-angle) + box (only while carrying, Experiment 2's stretch, lumped as one
-point mass rigidly offset from tcp).
-
-Confirmed from gp7.urdf.xacro (2026-09-29), not assumed:
-  - gripper base_link = tool0 exactly, zero offset, zero rotation
-  - tcp = tool0 + 0.112 m along tool0's own local Z axis (the file's
-    <origin xyz="0 0 0.112"/>; its comment says "along its x-axis", which
-    is stale -- the code, not the comment, is what Gazebo executes, and it
-    matches what tcp_position() has computed throughout this project)
-  - Experiment 2s grasp (exp2_xyz) targets tcp at world z=0.06, NOT Exp 1s
-    separate, unrelated z=0.04 segment -- conflating the two was a real bug
-    caught 2026-09-29, before any live run used it.
-    box_b's own resting COM is world (0.55,-0.25,0.025) (pick_place.sdf),
-    same X,Y as the grasp (centered, top-down grasp) -- so box COM relative
-    to tcp at grasp, held constant while rigidly carried, is (0,0,-0.035) m
-
-Both the gripper and the box are downstream of ALL SIX arm joints (rigidly
-attached past link 6), so each contributes to every joint's torque sum, not
-a subset of them -- unlike the arm's own links, which only contribute to
-joints at or before their own position in the chain.
-"""
 import numpy as np
 import gp7_links as gl
 import raw_fk as rf

@@ -1,9 +1,3 @@
-"""Phase 6b acceptance checks: tau_dyn calculator, verified against synthetic
-logs with known injected residuals (no live Gazebo needed for this check).
-
-Run from experiments/ with tau_dyn.py, gravity_model_full.py, gp7_links.py,
-raw_fk.py, gripper_links.py, gripper_fk.py present.
-"""
 import sys
 import numpy as np
 import tau_dyn as td

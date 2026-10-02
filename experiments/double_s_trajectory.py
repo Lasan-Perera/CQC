@@ -1,26 +1,3 @@
-"""Double-S (method 8) for six joints.
-
-Builds on double_s.py, which is verified for ONE joint and h > 0. Here the
-pacing joint (largest |dq|) is profiled with double_s.evaluate, normalised to
-    s(tau) = q_pace(tau*T) / h ,
-and every joint uses that same s(tau), exactly as in sec. 4.1 of the briefing:
-    pos_j = q0_j + dq_j * q_pace/h ,  vel_j = dq_j * v_pace/h ,
-    acc_j = dq_j * a_pace/h ,         jerk_j = dq_j * j_pace/h .
-All six joints start and stop together and the joint-space path is straight.
-
-Unlike the fixed shapes, the shape depends on the limits (which of v_max, a_max,
-j_max binds changes the phase structure), so the limits are explicit arguments
-everywhere. There are no hidden defaults.
-
-Interface, matching shape_trajectories where it can:
-    segment_duration(dq, v_max, a_max, j_max)            -> T
-    describe(dq, v_max, a_max, j_max)                    -> dict (T, regime, binding, phases)
-    full_profile(q0, qf, T, dt, v_max, a_max, j_max)     -> (ts, pos, vel, acc)
-    commanded_peaks(dq, v_max, a_max, j_max)             -> (peak_vel, peak_acc, peak_jerk)
-    isj(dq, v_max, a_max, j_max)                         -> integral of jerk^2 dt
-T is not a free parameter: full_profile requires the T that segment_duration
-returns and raises if it differs.
-"""
 from __future__ import annotations
 import numpy as np
 import double_s as ds

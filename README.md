@@ -4,6 +4,13 @@ Self-contained ROS 2 / Gazebo workspace reproducing the two experiments in the
 AROB 2027 paper. Clone it, build it, run it — nothing outside this repository
 is required beyond a stock ROS 2 Jazzy install.
 
+![GP7 with 2F-85 gripper: joint frames in RViz, pick-and-place world in Gazebo](experiments/data/verification/img_model.png)
+
+The measurement platform. Left: the GP7 in RViz with the per-joint pivot axes
+drawn — the same frames `raw_fk.py` builds and `phase5a_check.py` validates the
+gravity model against. Right: the same arm in Gazebo with the 2F-85 attached
+and the box in its resting pose, which is the scene both experiments run in.
+
 Ten joint-space trajectory-generation methods are compared under one fixed
 protocol on one simulated Yaskawa Motoman GP7 with a Robotiq 2F-85 gripper:
 
@@ -22,6 +29,17 @@ protocol on one simulated Yaskawa Motoman GP7 with a Robotiq 2F-85 gripper:
 
 TOPP-RA and Ruckig are **not** among the ten. They are used only as
 independent cross-checks and as the time-optimal floor.
+
+The normalised shape functions behind the eight point-to-point methods —
+`s`, `s'`, `s''` and `s'''` against `τ ∈ [0,1]`, grouped by family — are
+plotted in
+**[`gen_shapes.pdf`](experiments/data/verification/gen_shapes.pdf)**. It is the
+visual form of the Jerk column above: cubic holds a nonzero constant `s'''`
+that steps at the endpoints, double-S holds a piecewise-constant `s'''` inside
+`±j_max`, and trapezoidal has no trace in the `s'''` row at all — its jerk is
+impulsive, so there is nothing finite to draw. These are the curves
+`shape_functions.py` implements and `phase1_check.py` checks against their
+closed-form peaks.
 
 ## Requirements
 
@@ -86,7 +104,10 @@ batch.
     ├── run_experiment2.sh      Experiment 2 orchestration
     ├── run_one_experiment2.py  Experiment 2 single run
     ├── deterministic_columns.py
-    └── data/verification/via_point.json
+    └── data/verification/
+        ├── via_point.json      Experiment 2 via-points (generated)
+        ├── gen_shapes.pdf      shape functions s..s''' for the 8 p2p methods
+        └── img_model.png       RViz joint frames / Gazebo pick-place scene
 ```
 
 ## Reproducing the results
@@ -213,3 +234,15 @@ baseline pick-and-place controller this study builds on, so the trajectory
 comparison is measured against the same kinematics that work used.
 `robotiq_description` is from <https://github.com/robotiq/ros> (BSD-3-Clause).
 `gp7_description` is ported from ROS-Industrial's Motoman GP7 description.
+
+## License
+
+BSD 3-Clause — see [`LICENSE`](LICENSE). Copyright (c) 2026, Lasan Perera.
+
+This covers the original work in this repository, principally `experiments/`
+and the workspace build files. The two bundled description packages under
+`src/` stay under their own upstream BSD terms, which `LICENSE` records and
+which must be retained on redistribution.
+
+If you use this workspace in academic work, please cite the AROB 2027 paper
+rather than the repository alone.

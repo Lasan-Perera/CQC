@@ -1,22 +1,3 @@
-"""Double-S (jerk-limited trapezoidal) profile, rest to rest.
-
-The seven-phase construction of Biagiotti and Melchiorri: the acceleration
-steps of an LSPB profile are themselves ramped at a bounded rate, so jerk is
-piecewise constant instead of impulsive. Restricted here to v0 = v1 = 0 and
-a0 = a1 = 0, which is all both experiments need.
-
-Unlike the fixed shape functions, the shape depends on dq, v_max, a_max and
-j_max, because which of the three limits binds changes the phase structure.
-Three regimes are handled, in the order the durations are tested:
-
-  1. v_max reached (Tv > 0), with or without a_max reached;
-  2. v_max not reached but a_max reached -- Ta from the quadratic below;
-  3. neither reached -- four jerk phases, Tj = cbrt(h / 2j).
-
-The profile is evaluated by integrating the piecewise-constant jerk in closed
-form, never numerically, so the derivatives handed to the paper's figures are
-exact.
-"""
 from __future__ import annotations
 import numpy as np
 

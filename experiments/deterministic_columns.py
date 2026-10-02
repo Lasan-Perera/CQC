@@ -1,19 +1,3 @@
-"""Deterministic columns for Tables 4 and 5: T, % opt., jmax, integral(j^2)dt,
-and (Table 5 only) Stops -- for all 18 method x experiment combinations.
-Nothing here needs Gazebo; every value is computed from the already-verified
-generators (Phases 1-4) and the TOPP-RA floor (Phase 6a).
-
-Experiment 1 -- 8 point-to-point methods, single must-stop segment
-(lspb.json). Experiment 2 -- all 10 methods on the via-point stretch
-(data/verification/via_point.json): the 8 point-to-point methods run
-STITCHED (Phase 4, forced stop at every waypoint, Stops=4), plus bspline and
-lspbblend running natively through the via-points (Stops=2 for bspline;
-lspbblend does not fully stop at the interior waypoints either, but its
-construction is corner-cutting rather than a single continuous pass, see
-PROTOCOL.md's Phase 3 changelog -- Stops recorded as 2 for both non-stitched
-methods, matching decision 4's "endpoints only" once corner-cutting was
-adopted).
-"""
 import json, os
 import numpy as np
 
