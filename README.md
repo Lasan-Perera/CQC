@@ -210,26 +210,6 @@ measured data behind the paper's Tables 4 and 5. `results_experiment1.csv` and
 for reference only. The run drivers **append**, so move or delete the CSVs
 first if you want a clean batch.
 
-## Notes and known issues
-
-- **`phase1_check.py` needs numpy ≥ 2.0.** It calls `np.trapezoid`, which was
-  added in numpy 2.0. `requirements.txt` pins numpy 1.26.4, the version the
-  published results were produced with, so this one check fails with
-  `AttributeError: module 'numpy' has no attribute 'trapezoid'` on a
-  requirements-pinned install. Every other check passes on 1.26.4. Use
-  `np.trapz` or numpy ≥ 2.0 to run it.
-- **Gazebo GUI on snap-heavy systems.** If `gz sim gui` dies with
-  `symbol lookup error: /snap/core20/.../libpthread.so.0`, snap libraries are
-  shadowing the system ones. The server and controllers come up fine; only the
-  GUI is affected.
-- **`PROTOCOL.md` is referenced in several module docstrings but is not
-  included in this repository.** It is the pre-registered measurement protocol
-  (fixed limits, metric definitions, phase changelog) from the authors'
-  working repository.
-- The paths in the launch files are quoted so the workspace can be cloned to a
-  directory containing spaces. The two standalone gripper-viewer launches in
-  `robotiq_description` are upstream Robotiq code, are not used by either
-  experiment, and are not space-safe.
 
 ## Provenance
 
