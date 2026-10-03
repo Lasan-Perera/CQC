@@ -31,9 +31,12 @@ TOPP-RA and Ruckig are **not** among the ten. They are used only as
 independent cross-checks and as the time-optimal floor.
 
 The normalised shape functions behind the eight point-to-point methods —
-`s`, `s'`, `s''` and `s'''` against `τ ∈ [0,1]`, grouped by family — are
-plotted in
-**[`gen_shapes.pdf`](experiments/data/verification/gen_shapes.pdf)**. It is the
+`s`, `s'`, `s''` and `s'''` against `τ ∈ [0,1]`, grouped by family:
+
+![Normalised shape functions s, s', s'' and s''' against tau for the eight point-to-point methods, grouped into polynomial, trigonometric/cam, and trapezoidal/jerk-limited families](experiments/data/verification/gen_shapes.png)
+
+(vector original:
+**[`gen_shapes.pdf`](experiments/data/verification/gen_shapes.pdf)**.) It is the
 visual form of the Jerk column above: cubic holds a nonzero constant `s'''`
 that steps at the endpoints, double-S holds a piecewise-constant `s'''` inside
 `±j_max`, and trapezoidal has no trace in the `s'''` row at all — its jerk is
@@ -107,6 +110,7 @@ batch.
     └── data/verification/
         ├── via_point.json      Experiment 2 via-points (generated)
         ├── gen_shapes.pdf      shape functions s..s''' for the 8 p2p methods
+        ├── gen_shapes.png      same figure rasterised, for the README
         └── img_model.png       RViz joint frames / Gazebo pick-place scene
 ```
 
